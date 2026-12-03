@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10264C">
+<meta name="description" content="KNU Super Apps untuk absensi, jadwal, dan pengajuan izin.">
+<meta name="apple-mobile-web-app-title" content="KNU Super Apps">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" sizes="192x192" href="./knu-home-192-v4.png">
+<link rel="apple-touch-icon" href="./knu-home-192-v4.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>KNU Super Apps</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#13294c;background:#f3f6fa}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:linear-gradient(#10264C 0 250px,#f3f6fa 250px)}
+.wrap{max-width:480px;margin:auto;padding:28px 16px max(32px,env(safe-area-inset-bottom))}
+.brand{display:flex;align-items:center;gap:13px;color:white}.brand img{width:68px;height:68px;flex:none;object-fit:contain;border:0;background:transparent}
+.brand strong{display:block;font-size:21px;letter-spacing:-.6px;line-height:1.23}.brand span{display:block;color:#c7d7ec;font-size:11px;margin-top:4px}
+.welcome{margin:30px 4px 25px;color:#fff}.welcome h1{font-size:28px;line-height:1.17;letter-spacing:-.8px;margin:0 0 9px}.welcome p{color:#dfebf9;font-size:13px;line-height:1.65;margin:0}
+.panel{border:1px solid #e0e6ef;background:#fff;border-radius:24px;box-shadow:0 12px 35px #11274614;padding:21px 19px}
+.panel h2{font-size:17px;letter-spacing:-.4px;margin:0 0 8px}.about{font-size:13px;color:#52677d;line-height:1.6;margin:0 0 20px}
+button{font:inherit;cursor:pointer}.action{display:flex;align-items:center;justify-content:center;text-align:center;gap:10px;width:100%;min-height:54px;border-radius:14px;padding:13px 12px;border:1px solid transparent;font-size:15px;font-weight:750;transition:transform .12s}
+.action:active{transform:scale(.99)}.action.primary{background:#C6F52D;color:#10264C}.action.secondary{background:#fff;border-color:#b8cadd;color:#10264C;margin-top:11px}
+.action.install{background:#edf3fa;color:#24476e;border-color:#d4e0ef;font-size:14px;min-height:48px}
+.installbox{border-top:1px solid #e9eef5;margin-top:19px;padding-top:16px}.installbox p{font-size:12px;color:#667b91;margin:0 0 10px;line-height:1.45}
+.small{font-size:11px;color:#6e8095;line-height:1.5;margin:14px 0 0;text-align:center}
+.guide{margin-top:13px;background:#f3f8eb;border:1px solid #d7e5c6;padding:14px;border-radius:15px}.guide[hidden],.notice[hidden]{display:none}
+.guide h3{font-size:14px;margin:0 0 9px}.guide ol{padding-left:20px;margin:0;color:#324861;font-size:12px;line-height:1.7}.guide li{padding:3px 0}.guide button{border:0;background:transparent;color:#205c76;font-weight:800;font-size:12px;padding:10px 0 0}
+.notice{margin-top:11px;color:#9b3a2b;background:#fff0eb;border-radius:11px;padding:10px;font-size:12px;line-height:1.5}
+.footer{text-align:center;color:#788ba3;font-size:11px;margin-top:20px}
+button:focus-visible,a:focus-visible{outline:3px solid #2385d0;outline-offset:3px}button:disabled{opacity:.65;cursor:default}
+@media(max-width:350px){.wrap{padding:20px 12px 24px}.panel{padding:17px 14px}.brand img{height:58px;width:58px}.brand strong{font-size:19px}.welcome h1{font-size:25px}}
+@media(min-width:700px){body{background:linear-gradient(#10264C 0 290px,#f3f6fa 290px)}.wrap{padding-top:52px}}
+@media(prefers-reduced-motion:reduce){.action{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="brand">
+<img src="./knu-logo-header-v4.png" width="68" height="68" alt="Logo KNU Super Apps asli, huruf K putih dan lime di atas navy">
+<div><strong>KNU Super Apps</strong><span>Precise. Objective. Connected.</span></div>
+</header>
+<section class="welcome" aria-label="Selamat datang"><h1>Selamat datang 👋</h1><p>Absensi, jadwal kerja, dan pengajuan izin dalam satu akses.</p></section>
+<section class="panel" aria-label="Pilihan KNU Super Apps">
+<h2>Apa itu KNU Super Apps?</h2>
+<p class="about">Aplikasi untuk membantu karyawan mencatat kehadiran, melihat jadwal, dan mengajukan izin.</p>
+<button id="enterBtn" class="action primary" type="button">🏠 Masuk ke Beranda</button>
+<button id="registerBtn" class="action secondary" type="button">📝 Registrasi Staff Baru</button>
+<p class="small">Sudah terdaftar? Pilih Masuk ke Beranda. Registrasi hanya sekali.</p>
+<section class="installbox" aria-label="Pasang ke HP"><p>Ingin ikon KNU di layar utama HP?</p>
+<button class="action install" id="installBtn" type="button">📲 Pasang KNU Super Apps</button>
+<div class="guide" id="installGuide" hidden>
+<h3 id="guideTitle">Cara memasang KNU</h3>
+<ol id="guideSteps"><li>Buka halaman ini di Chrome Android.</li><li>Tekan menu ⋮, pilih Tambahkan ke layar utama.</li><li>Pastikan nama KNU Super Apps, lalu Tambahkan.</li></ol>
+<button type="button" id="closeGuide">Tutup panduan</button>
+</div>
+</section>
+<div class="notice" id="notice" role="alert" hidden>Tautan aplikasi belum tersedia. Hubungi pengelola KNU.</div>
+<p class="small" id="installStatus" role="status" aria-live="polite"></p>
+</section><footer class="footer">KNU Super Apps</footer>
+</main>
+<script src="./config.js"></script>
+<script>
+(()=>{'use strict';
+const base=String(window.KNU_APP_URL||'').trim();
+const valid=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(base);
+const el=id=>document.getElementById(id);
+function go(view){if(!valid){el('notice').hidden=false;return;}el('notice').hidden=true;const u=new URL(base);u.searchParams.set('view',view);window.location.assign(u.href);}
+el('enterBtn').addEventListener('click',()=>go('login'));
+el('registerBtn').addEventListener('click',()=>go('register'));
+let promptEvent=null,installing=false;
+const installed=window.matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
+const ios=/iPad|iPhone|iPod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function guide(){
+const title=el('guideTitle'),steps=el('guideSteps');
+if(ios){title.textContent='Pasang di iPhone';steps.innerHTML='<li>Buka halaman KNU ini menggunakan <b>Safari</b>.</li><li>Tekan <b>Bagikan</b>, lalu pilih <b>Tambahkan ke Layar Utama</b>.</li><li>Pastikan nama <b>KNU Super Apps</b>, lalu tekan <b>Tambah</b>.</li>';}
+else{title.textContent='Pasang lewat Chrome Android';steps.innerHTML='<li>Buka halaman KNU ini langsung lewat <b>Chrome</b> (bukan browser WhatsApp).</li><li>Tekan menu <b>⋮</b>, lalu pilih <b>Tambahkan ke layar utama</b> atau <b>Instal aplikasi</b>.</li><li>Pastikan nama <b>KNU Super Apps</b>, lalu ketuk <b>Tambahkan</b> atau <b>Instal</b>.</li>';}
+el('installGuide').hidden=false;
+}
+function done(){promptEvent=null;el('installBtn').textContent='✅ KNU Super Apps sudah terpasang';el('installBtn').disabled=true;el('installGuide').hidden=true;el('installStatus').textContent='Buka ikon KNU dari layar utama HP.';}
+if(installed)done();
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;if(!installed)el('installStatus').textContent='Siap dipasang. Tekan Pasang KNU Super Apps.';});
+window.addEventListener('appinstalled',done);
+el('installBtn').addEventListener('click',async()=>{
+if(installed||installing)return;
+if(!promptEvent){guide();return;}
+installing=true;
+try{const e=promptEvent;promptEvent=null;await e.prompt();const result=await e.userChoice;if(result&&result.outcome==='accepted')el('installStatus').textContent='Selesaikan konfirmasi pemasangan di Chrome.';else el('installStatus').textContent='Pemasangan belum dilakukan. Gunakan menu Chrome bila tombol belum tersedia.';}
+catch(_){el('installStatus').textContent='Dialog pemasangan tidak tersedia pada browser ini.';guide();}
+finally{installing=false;}
+});
+el('closeGuide').addEventListener('click',()=>el('installGuide').hidden=true);
+// PWA launcher adalah halaman akses; tidak pernah menyimpan token atau data staf.
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>
