@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10264C">
+  <meta name="description" content="KNU Super Apps untuk absensi, jadwal kerja, dan pengajuan izin.">
+  <meta name="apple-mobile-web-app-title" content="KNU Super Apps">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="icon" type="image/png" sizes="192x192" href="./knu-icon-192-v3.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="./knu-icon-192-v3.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>KNU Super Apps</title>
+  <style>
+    :root { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; color:#13294c; background:#f2f5f9; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100dvh; background:linear-gradient(#10264C 0 240px,#f2f5f9 240px); }
+    .wrap { max-width:480px; margin:0 auto; padding:32px 17px max(30px,env(safe-area-inset-bottom)); }
+    .brand { display:flex; align-items:center; gap:15px; padding:0 5px; color:#fff; }
+    .brand img { width:76px; height:76px; object-fit:contain; border-radius:19px; flex:none; }
+    .brand strong { display:block; font-size:23px; line-height:1.2; letter-spacing:-.7px; }
+    .brand span { display:block; color:#c4d2e8; font-size:12px; margin-top:6px; }
+    .welcome { color:#fff; margin:32px 6px 26px; }
+    .welcome h1 { font-size:30px; letter-spacing:-.7px; line-height:1.12; margin:0 0 10px; }
+    .welcome p { line-height:1.65; color:#dde7f5; font-size:14px; margin:0; }
+    .panel { background:#fff; padding:24px 21px; border:1px solid #e0e7ef; border-radius:25px; box-shadow:0 10px 30px #12294d14; }
+    .panel h2 { font-size:19px; margin:0 0 9px; letter-spacing:-.3px; }
+    .panel p { color:#4e637e; font-size:14px; line-height:1.62; margin:0 0 21px; }
+    button { font:inherit; cursor:pointer; }
+    .action { display:flex; min-height:54px; width:100%; align-items:center; justify-content:center; gap:9px; padding:13px 15px; border-radius:15px; border:1px solid transparent; font-size:15px; font-weight:800; }
+    .action.install { color:#142a44; background:#c6f52d; }
+    .action.open { color:#123258; background:#fff; border-color:#bac9dc; margin-top:11px; }
+    .action:focus-visible, .guide button:focus-visible { outline:3px solid #2385d0; outline-offset:3px; }
+    .action:disabled { opacity:.58; cursor:not-allowed; }
+    .small { font-size:12px; color:#61758d; line-height:1.6; text-align:center; margin:15px 0 0; }
+    .guide { background:#f3f8eb; border:1px solid #dceabc; border-radius:17px; padding:16px; margin-top:17px; }
+    .guide[hidden],.notice[hidden] { display:none; }
+    .guide h3 { font-size:15px; margin:0 0 11px; }
+    .guide ol { margin:0; padding-left:22px; font-size:13px; line-height:1.7; color:#30445c; }
+    .guide li { margin:6px 0; }
+    .guide button { font-size:12px; border:none; background:transparent; color:#1d5475; font-weight:800; margin-top:12px; padding:6px 0; }
+    .notice { color:#9b3a2b; background:#fff0eb; padding:10px 12px; border-radius:12px; font-size:12px; line-height:1.5; margin-top:12px; }
+    .footer { text-align:center; color:#8798ac; font-size:11px; margin:22px 0 0; }
+    @media (max-width:340px) { .wrap { padding:20px 12px 25px; } .brand img{width:63px;height:63px} .brand strong{font-size:20px} .welcome h1{font-size:26px} .panel{padding:19px 16px} }
+    @media (min-width:700px) { body{background:linear-gradient(#10264C 0 280px,#f2f5f9 280px)} .wrap{padding-top:55px} }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="brand">
+      <img src="./knu-icon-192-v3.png" width="76" height="76" alt="Logo resmi KNU Super Apps: huruf K putih dan lime di latar navy">
+      <div><strong>KNU Super Apps</strong><span>Precise. Objective. Connected.</span></div>
+    </header>
+    <section class="welcome" aria-label="Selamat datang">
+      <h1>Selamat datang 👋</h1>
+      <p>Satu aplikasi untuk membantu aktivitas kerja harian.</p>
+    </section>
+    <section class="panel" aria-labelledby="about-title">
+      <h2 id="about-title">Apa itu KNU Super Apps?</h2>
+      <p>KNU Super Apps membantu karyawan mencatat absensi, melihat jadwal kerja, mengajukan izin, dan mengakses fitur sesuai tugas masing-masing.</p>
+      <button type="button" class="action install" id="installBtn">📲 Pasang KNU Super Apps</button>
+      <button type="button" class="action open" id="openBtn">Buka KNU Super Apps</button>
+      <p class="small" id="installStatus" role="status" aria-live="polite">Pasang ikon KNU di layar utama HP, atau langsung buka aplikasi.</p>
+      <div class="guide" id="installGuide" hidden>
+        <h3 id="guideTitle">Cara memasang ikon KNU</h3>
+        <ol id="guideSteps">
+          <li>Pastikan halaman ini dibuka melalui <b>Chrome</b> di HP Android.</li>
+          <li>Tekan menu <b>⋮</b> Chrome, lalu pilih <b>Tambahkan ke layar utama</b> atau <b>Instal aplikasi</b>.</li>
+          <li>Pastikan namanya <b>KNU Super Apps</b>, lalu ketuk <b>Tambahkan</b> atau <b>Instal</b>.</li>
+        </ol>
+        <button type="button" id="closeGuide">Tutup panduan</button>
+      </div>
+      <div class="notice" id="openNotice" role="alert" hidden>Tautan aplikasi belum tersedia. Hubungi pengelola KNU.</div>
+    </section>
+    <div class="footer">KNU Super Apps</div>
+  </main>
+  <script src="./config.js"></script>
+  <script>
+  (() => {
+    'use strict';
+    const installBtn = document.getElementById('installBtn');
+    const openBtn = document.getElementById('openBtn');
+    const guide = document.getElementById('installGuide');
+    const steps = document.getElementById('guideSteps');
+    const guideTitle = document.getElementById('guideTitle');
+    const status = document.getElementById('installStatus');
+    const notice = document.getElementById('openNotice');
+    const url = String(window.KNU_APP_URL || '').trim();
+    const validUrl = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec(?:\?[^\s#]*)?$/.test(url);
+    let deferredInstallPrompt = null;
+    let installed = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    let busy = false;
+    const isiOS = /iPad|iPhone|iPod/i.test(navigator.userAgent);
+    const showGuide = () => {
+      if (isiOS) {
+        guideTitle.textContent = 'Pasang lewat Safari iPhone';
+        steps.innerHTML = '<li>Buka halaman GitHub KNU ini menggunakan <b>Safari</b>.</li><li>Tekan ikon <b>Bagikan</b> (kotak dengan panah ke atas), lalu pilih <b>Tambahkan ke Layar Utama</b>.</li><li>Pastikan nama <b>KNU Super Apps</b>, lalu tekan <b>Tambah</b>.</li>';
+      } else {
+        guideTitle.textContent = 'Pasang lewat Chrome Android';
+        steps.innerHTML = '<li>Buka halaman GitHub KNU ini menggunakan <b>Chrome</b> langsung, bukan browser di WhatsApp.</li><li>Tekan menu <b>⋮</b> Chrome, lalu pilih <b>Tambahkan ke layar utama</b> atau <b>Instal aplikasi</b>.</li><li>Pastikan nama <b>KNU Super Apps</b>, lalu ketuk <b>Tambahkan</b> atau <b>Instal</b>.</li>';
+      }
+      guide.hidden = false;
+      guide.scrollIntoView({block:'nearest', behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    };
+    function setInstalled() {
+      installed = true;
+      deferredInstallPrompt = null;
+      installBtn.textContent = '✅ KNU Super Apps sudah terpasang';
+      installBtn.disabled = true;
+      status.textContent = 'Buka ikon KNU Super Apps dari layar utama HP.';
+      guide.hidden = true;
+    }
+    if (installed) setInstalled();
+    window.addEventListener('beforeinstallprompt', ev => {
+      ev.preventDefault();
+      deferredInstallPrompt = ev;
+      if (!installed) status.textContent = 'Siap dipasang. Tekan tombol Pasang KNU Super Apps.';
+    });
+    window.addEventListener('appinstalled', setInstalled);
+    installBtn.addEventListener('click', async () => {
+      if (installed || busy) return;
+      if (!deferredInstallPrompt) { showGuide(); return; }
+      busy = true;
+      try {
+        const promptEvent = deferredInstallPrompt;
+        deferredInstallPrompt = null;
+        await promptEvent.prompt();
+        const choice = await promptEvent.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          status.textContent = 'Ikuti konfirmasi pemasangan di Chrome.';
+        } else {
+          status.textContent = 'Pemasangan belum dilakukan. Tekan Pasang untuk melihat petunjuk.';
+        }
+      } catch (_) {
+        status.textContent = 'Dialog instalasi belum tersedia di browser ini.';
+        showGuide();
+      } finally { busy = false; }
+    });
+    document.getElementById('closeGuide').addEventListener('click', () => { guide.hidden = true; });
+    openBtn.addEventListener('click', () => {
+      if (!validUrl) { notice.hidden = false; return; }
+      notice.hidden = true;
+      window.location.assign(url);
+    });
+  })();
+  </script>
+</body>
+</html>
