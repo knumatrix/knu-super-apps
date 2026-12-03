@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "KNU Super Apps",
+  "short_name": "KNU Super Apps",
+  "description": "Akses KNU untuk absensi, jadwal dan pengajuan izin",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#10264C",
+  "theme_color": "#10264C",
+  "icons": [
+    {"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}
